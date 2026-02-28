@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SourByte | BCA Graduate · Computer Applications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-graphics" aria-hidden="true">
+    <div class="bg-tech-grid"></div>
+    <div class="bg-binary" id="bgBinary"></div>
+    <div class="bg-hex" id="bgHex"></div>
+    <div class="bg-scanlines"></div>
+    <div class="bg-vignette"></div>
+  </div>
+  <div id="sprinklesContainer" class="sprinkles-container" aria-hidden="true"></div>
+  <header class="nav" id="nav">
+    <div class="nav-inner container">
+      <div class="logo-wrap" id="logoWrap">
+        <a href="#" class="logo" id="logo" aria-label="Home">
+          <span class="logo-slot" id="logoSlot">
+            <span class="logo-text" id="logoText"></span>
+            <span class="logo-cursor" aria-hidden="true"></span>
+          </span>
+        </a>
+      </div>
+      <div class="nav-social-top" id="navSocialTop"></div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#education" data-nav="education">Education</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#certificates" data-nav="certificates">Certificates</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" data-section="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="hero-badge" id="heroBadge">Open to opportunities</span>
+          <h1 id="heroName">Your Name</h1>
+          <p class="hero-tagline" id="heroTagline">Building digital experiences that matter</p>
+          <div class="hero-buttons">
+            <a href="#" class="btn btn-primary" id="downloadCvBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-avatar">
+          <div class="hero-avatar-wrap">
+            <img id="heroAvatar" src="" alt="Profile" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about" data-section="about">
+      <div class="container">
+        <p class="section-label" id="aboutLabel">About me</p>
+        <h2 class="section-title" id="aboutTitle">A bit about me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p id="aboutBio">Loading...</p>
+            <div class="about-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <span id="aboutEmail">—</span></span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span id="aboutLocation">—</span></span>
+            </div>
+          </div>
+          <div class="skills-wrap">
+            <h3 style="margin-bottom: 1rem;">Skills</h3>
+            <div class="skills-list" id="skillsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects" data-section="projects">
+      <div class="container">
+        <p class="section-label" id="projectsLabel">Work</p>
+        <h2 class="section-title" id="projectsTitle">Selected projects</h2>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section id="education" class="education experience" data-section="education">
+      <div class="container">
+        <p class="section-label" id="educationLabel">Education</p>
+        <h2 class="section-title" id="educationTitle">Where I've studied</h2>
+        <div class="exp-list" id="eduList"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="experience" data-section="experience">
+      <div class="container">
+        <p class="section-label" id="experienceLabel">Experience</p>
+        <h2 class="section-title" id="experienceTitle">Where I've worked</h2>
+        <div class="exp-list" id="expList"></div>
+      </div>
+    </section>
+
+    <section id="certificates" class="certificates" data-section="certificates">
+      <div class="container">
+        <p class="section-label" id="certificatesLabel">Certificates</p>
+        <h2 class="section-title" id="certificatesTitle">Certificates & achievements</h2>
+        <div class="certificates-grid" id="certificatesGrid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" data-section="contact">
+      <div class="container">
+        <p class="section-label" id="contactLabel">Contact</p>
+        <h2 class="section-title" id="contactTitle">Let's work together</h2>
+        <div class="contact-wrap">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="name" required placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" required placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" required placeholder="Your message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-section="footer">
+    <p>&copy; <span id="year"></span> <span id="footerName">SourByte</span> · BCA Graduate. Built for GitHub Pages. <span class="footer-visits">Visits: <span id="visitorCount">0</span></span></p>
+  </footer>
+
+  <div id="thankYouModal" class="thankyou-modal" aria-hidden="true">
+    <div class="thankyou-modal-backdrop" id="thankYouModalBackdrop"></div>
+    <div class="thankyou-modal-box" role="dialog" aria-labelledby="thankYouModalTitle">
+      <h3 id="thankYouModalTitle">Thank you!</h3>
+      <p>Your message has been sent. I'll get back to you soon.</p>
+      <button type="button" class="btn btn-primary" id="thankYouModalClose">Close</button>
+    </div>
+  </div>
+
+  <div id="pdfViewModal" class="pdf-view-modal" aria-hidden="true">
+    <div class="pdf-view-backdrop" id="pdfViewBackdrop"></div>
+    <div class="pdf-view-box" role="dialog" aria-label="View certificate">
+      <div class="pdf-view-header">
+        <h3 id="pdfViewTitle" class="pdf-view-title">Certificate</h3>
+        <button type="button" class="pdf-view-close" id="pdfViewClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="pdf-view-body">
+        <iframe id="pdfViewIframe" title="Certificate PDF" sandbox="allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

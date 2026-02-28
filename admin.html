@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div id="sprinklesContainer" class="sprinkles-container" aria-hidden="true"></div>
+  <div id="loginGate" class="admin-gate">
+    <div class="gate-box">
+      <h1>Admin</h1>
+      <p>Enter password to continue</p>
+      <form id="loginForm">
+        <input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password" />
+        <button type="submit" class="btn btn-primary">Log in</button>
+      </form>
+      <p class="gate-hint">First time? Use <code>admin123</code>. Change it in Settings after you log in.</p>
+    </div>
+  </div>
+
+  <div id="adminPanel" class="admin-panel" style="display: none;">
+    <header class="admin-header">
+      <div class="container admin-header-inner">
+        <a href="index.html" class="admin-back">← Back to portfolio</a>
+        <h1>Admin — Full site control</h1>
+        <button type="button" class="btn btn-secondary" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+
+    <div class="container admin-body">
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-tab="sections" role="tab">Sections</button>
+        <button type="button" class="admin-tab" data-tab="appearance" role="tab">Appearance</button>
+        <button type="button" class="admin-tab" data-tab="profile" role="tab">Profile & CV</button>
+        <button type="button" class="admin-tab" data-tab="skills" role="tab">Skills</button>
+        <button type="button" class="admin-tab" data-tab="projects" role="tab">Projects</button>
+        <button type="button" class="admin-tab" data-tab="education" role="tab">Education</button>
+        <button type="button" class="admin-tab" data-tab="experience" role="tab">Experience</button>
+        <button type="button" class="admin-tab" data-tab="certificates" role="tab">Certificates</button>
+        <button type="button" class="admin-tab" data-tab="contacts" role="tab">Contact responses <span class="admin-tab-badge" id="contactCountBadge" aria-hidden="true"></span></button>
+        <button type="button" class="admin-tab" data-tab="settings" role="tab">Settings</button>
+      </nav>
+
+      <section id="tab-sections" class="admin-tab-panel active" role="tabpanel">
+        <h2>Show / hide sections</h2>
+        <p class="admin-desc">Turn entire sections of your portfolio on or off. Hidden sections are removed from the main site and from the navigation.</p>
+        <div class="section-toggles" id="sectionToggles"></div>
+        <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Section labels & titles</h3>
+        <p class="admin-desc">Optional: change the small label and main heading for each section.</p>
+        <div class="admin-form" id="sectionLabelsForm"></div>
+      </section>
+
+      <section id="tab-appearance" class="admin-tab-panel" role="tabpanel">
+        <h2>Appearance</h2>
+        <p class="admin-desc">Choose a cursor effect and intensity. Click <strong>Apply</strong> to save and see it instantly on this page and on your portfolio (if open in another tab).</p>
+        <div class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cursorEffectType">Cursor effect</label>
+              <select id="cursorEffectType">
+                <option value="none">None</option>
+                <option value="sprinkles">Sprinkles</option>
+                <option value="dots">Dots</option>
+                <option value="sparkle">Sparkle</option>
+                <option value="trail">Trail</option>
+                <option value="bubbles">Bubbles</option>
+                <option value="stars">Stars</option>
+                <option value="confetti">Confetti</option>
+                <option value="ripple">Ripple</option>
+                <option value="glow">Glow</option>
+                <option value="firefly">Firefly</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cursorEffectIntensity">Intensity</label>
+              <select id="cursorEffectIntensity">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 1rem;">
+            <button type="button" class="btn btn-primary" id="cursorEffectApply">Apply</button>
+            <span id="cursorEffectAppliedMsg" class="admin-apply-msg" aria-live="polite"></span>
+          </div>
+          <p class="admin-desc" style="margin-top: 0.75rem;">Effects: <strong>None</strong>, <strong>Sprinkles</strong>, <strong>Dots</strong>, <strong>Sparkle</strong>, <strong>Trail</strong>, <strong>Bubbles</strong>, <strong>Stars</strong>, <strong>Confetti</strong>, <strong>Ripple</strong>, <strong>Glow</strong>, <strong>Firefly</strong>.</p>
+        </div>
+      </section>
+
+      <section id="tab-profile" class="admin-tab-panel" role="tabpanel">
+        <h2>Profile & CV</h2>
+        <p class="admin-desc">Main identity, contact info, social links, and CV download. All of this appears on the portfolio.</p>
+        <form id="profileForm" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pfName">Name</label>
+              <input type="text" id="pfName" required />
+            </div>
+            <div class="form-group">
+              <label for="pfTitle">Title</label>
+              <input type="text" id="pfTitle" placeholder="e.g. BCA Graduate" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Logo text (typewriter lines)</label>
+            <p class="admin-desc" style="margin-bottom: 0.75rem;">Each line is shown one at a time in the header. Add or remove lines and set the text for each.</p>
+            <div id="logoLinesListAdmin" class="admin-repeater-list"></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="addLogoLine">+ Add line</button>
+          </div>
+          <div class="form-group">
+            <label for="pfTagline">Tagline</label>
+            <input type="text" id="pfTagline" placeholder="Short one-liner" />
+          </div>
+          <div class="form-group">
+            <label for="pfBio">Bio</label>
+            <textarea id="pfBio" rows="4"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pfEmail">Email</label>
+              <input type="email" id="pfEmail" />
+            </div>
+            <div class="form-group">
+              <label for="pfPhone">Phone</label>
+              <input type="text" id="pfPhone" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pfLocation">Location</label>
+            <input type="text" id="pfLocation" />
+          </div>
+          <div class="form-group">
+            <label>Profile photo</label>
+            <div class="admin-avatar-upload">
+              <div class="admin-avatar-preview-wrap">
+                <img id="pfAvatarPreview" class="admin-avatar-preview" src="" alt="Preview" />
+                <span id="pfAvatarNoPhoto" class="admin-avatar-no-photo">No photo</span>
+              </div>
+              <div class="admin-avatar-actions">
+                <input type="file" id="pfAvatarFile" accept="image/*" class="admin-avatar-file" />
+                <button type="button" class="btn btn-primary btn-sm" id="saveProfilePhoto">Save</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="pfAvatarClear">Clear photo</button>
+              </div>
+              <div id="avatarCropModal" class="avatar-crop-modal" aria-hidden="true">
+                <div class="avatar-crop-modal-inner">
+                  <h3>Crop profile photo</h3>
+                  <p class="admin-desc" style="margin-bottom: 0.75rem;">Drag the image to position it, then click Apply crop.</p>
+                  <div class="avatar-crop-preview-wrap" id="avatarCropBox">
+                    <div class="avatar-crop-image-wrap" id="avatarCropImageWrap">
+                      <img id="avatarCropImg" src="" alt="Crop preview" draggable="false" />
+                    </div>
+                  </div>
+                  <canvas id="avatarCropCanvas" style="display: none;"></canvas>
+                  <div class="avatar-crop-actions">
+                    <button type="button" class="btn btn-secondary" id="avatarCropUseFull">Use full image</button>
+                    <button type="button" class="btn btn-primary" id="avatarCropApply">Apply crop</button>
+                  </div>
+                </div>
+              </div>
+              <label for="pfAvatar" class="admin-avatar-url-label">Or paste image URL</label>
+              <input type="url" id="pfAvatar" placeholder="https://..." />
+            </div>
+          </div>
+          <h3 style="margin: 1.5rem 0 1rem;">Social links</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pfGithub">GitHub</label>
+              <input type="url" id="pfGithub" placeholder="https://github.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="pfLinkedin">LinkedIn</label>
+              <input type="url" id="pfLinkedin" placeholder="https://linkedin.com/..." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pfTwitter">Twitter</label>
+              <input type="url" id="pfTwitter" />
+            </div>
+          </div>
+          <h3 style="margin: 1.5rem 0 1rem;">CV / Resume</h3>
+          <div class="form-group">
+            <label>Upload CV (PDF)</label>
+            <div class="cv-upload-row">
+              <input type="file" id="pfCvFile" accept=".pdf,application/pdf" class="admin-file-input" />
+              <span id="pfCvUploadStatus" class="cv-upload-status" aria-live="polite"></span>
+            </div>
+            <p class="admin-desc" style="margin-top: 0.5rem;">Upload a PDF to store it in your browser. Or enter a URL below.</p>
+          </div>
+          <div class="form-group">
+            <label for="pfCvUrl">CV file URL (optional)</label>
+            <input type="text" id="pfCvUrl" placeholder="assets/cv/sample-cv.pdf or full URL" />
+          </div>
+          <div class="cv-actions" style="margin-bottom: 1rem;">
+            <button type="button" class="btn btn-primary" id="adminDownloadCv">One-click download CV</button>
+            <button type="button" class="btn btn-secondary" id="saveCv" style="margin-left: 0.5rem;">Save CV</button>
+          </div>
+          <h3 style="margin: 1.5rem 0 1rem;">Use uploads folder (Netlify / static host)</h3>
+          <p class="admin-desc">Save photo and CV as files in your project’s <code>uploads/</code> folder so they work on Netlify. Upload above first, then click below to download the files and set paths.</p>
+          <div class="form-group">
+            <button type="button" class="btn btn-primary" id="saveToUploadsFolder">Save to uploads folder</button>
+          </div>
+          <p class="admin-desc" style="margin-top: 0.5rem;">This will: (1) download <strong>Profile.png</strong> and <strong>RESUME.pdf</strong> to your computer; (2) set the site to load them from <code>uploads/</code>. Put the downloaded files inside the <code>uploads/</code> folder in your project and deploy.</p>
+          <button type="submit" class="btn btn-primary">Save profile & CV</button>
+        </form>
+      </section>
+
+      <section id="tab-skills" class="admin-tab-panel" role="tabpanel">
+        <h2>Skills</h2>
+        <p class="admin-desc">Add, edit, or remove skills. Each has a name and a level (0–100) shown as a bar.</p>
+        <div id="skillsListAdmin" class="admin-repeater-list"></div>
+        <button type="button" class="btn btn-secondary" id="addSkill">+ Add skill</button>
+        <button type="button" class="btn btn-primary" id="saveSkills" style="margin-left: 0.5rem;">Save skills</button>
+      </section>
+
+      <section id="tab-projects" class="admin-tab-panel" role="tabpanel">
+        <h2>Projects</h2>
+        <p class="admin-desc">Add, edit, or remove project cards. Each has title, description, image URL, tags (comma-separated), and optional live link and GitHub URL.</p>
+        <div id="projectsListAdmin" class="admin-repeater-list"></div>
+        <button type="button" class="btn btn-secondary" id="addProject">+ Add project</button>
+        <button type="button" class="btn btn-primary" id="saveProjects" style="margin-left: 0.5rem;">Save projects</button>
+      </section>
+
+      <section id="tab-education" class="admin-tab-panel" role="tabpanel">
+        <h2>Education</h2>
+        <p class="admin-desc">Add, edit, or remove education entries (degree, institution, period). Section title on site: <strong>Where I've studied</strong>.</p>
+        <div id="educationListAdmin" class="admin-repeater-list"></div>
+        <button type="button" class="btn btn-secondary" id="addEducation">+ Add education</button>
+        <button type="button" class="btn btn-primary" id="saveEducation" style="margin-left: 0.5rem;">Save education</button>
+      </section>
+
+      <section id="tab-experience" class="admin-tab-panel" role="tabpanel">
+        <h2>Experience</h2>
+        <p class="admin-desc">Add, edit, or remove experience entries (jobs, roles). Section title on site: <strong>Where I've worked</strong>.</p>
+        <div id="experienceListAdmin" class="admin-repeater-list"></div>
+        <button type="button" class="btn btn-secondary" id="addExperience">+ Add experience</button>
+        <button type="button" class="btn btn-primary" id="saveExperience" style="margin-left: 0.5rem;">Save experience</button>
+      </section>
+
+      <section id="tab-certificates" class="admin-tab-panel" role="tabpanel">
+        <h2>Certificates</h2>
+        <p class="admin-desc">Upload PDF certificates. Visitors can view them on the main site (view only, no download). Order: top to bottom.</p>
+        <div id="certificatesListAdmin" class="admin-repeater-list"></div>
+        <button type="button" class="btn btn-secondary" id="addCertificate">+ Add certificate</button>
+        <button type="button" class="btn btn-primary" id="saveCertificates" style="margin-left: 0.5rem;">Save certificates</button>
+      </section>
+
+      <section id="tab-contacts" class="admin-tab-panel" role="tabpanel">
+        <h2>Contact form responses</h2>
+        <p class="admin-desc">Messages submitted via the Contact section (stored in this browser).</p>
+        <div class="cv-actions" style="margin-bottom: 1.5rem;">
+          <button type="button" class="btn btn-secondary" id="clearContacts">Clear all</button>
+        </div>
+        <div id="contactsList" class="contacts-list-compact"></div>
+        <p id="noContacts" class="admin-empty" style="display: none;">No submissions yet.</p>
+      </section>
+
+      <section id="tab-settings" class="admin-tab-panel" role="tabpanel">
+        <h2>Settings</h2>
+        <p class="admin-desc">Change your admin login password. It is saved in this browser.</p>
+        <form id="passwordChangeForm" class="admin-form">
+          <div class="form-group">
+            <label for="currentPassword">Current password</label>
+            <input type="password" id="currentPassword" placeholder="Current password" autocomplete="current-password" />
+          </div>
+          <div class="form-group">
+            <label for="newPassword">New password</label>
+            <input type="password" id="newPassword" placeholder="New password" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm new password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm new password" autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-primary">Change password</button>
+          <span id="passwordChangeMsg" class="admin-apply-msg" aria-live="polite"></span>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div id="contactModal" class="contact-modal" aria-hidden="true">
+    <div class="contact-modal-backdrop" id="contactModalBackdrop"></div>
+    <div class="contact-modal-box" role="dialog" aria-labelledby="contactModalTitle">
+      <div class="contact-modal-header">
+        <h3 id="contactModalTitle">Message</h3>
+        <button type="button" class="contact-modal-close" id="contactModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="contact-modal-body" id="contactModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
